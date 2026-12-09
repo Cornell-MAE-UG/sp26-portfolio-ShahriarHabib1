@@ -30,13 +30,13 @@ image: /assets/images/truss.png
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/internalforces.png">
 
 
-<p>From the member force analysis, the maximum internal load is 6.67 kN (in top chords BD and DF in compression, and bottom chord CE in tension). Applying the required 2.0 factor of safety, the members must withstand at least 13.33 kN. I chose Aluminum 6061-T6 because I am familiar with its properties and its high strength-to-weight ratio, and I used its yield strength to calculate the minimum cross-sectional area needed to prevent yielding.</p>
+<p>From the member force analysis, the maximum internal load is 6.67 kN (in top chords BD and DF in compression, and bottom chord CE in tension). Applying the required 2.0 factor of safety, the members must withstand at least 13.33 kN. I chose Aluminum 6061-T6 because I am familiar with it, and I used its yield strength to calculate the minimum cross-sectional area needed to prevent yielding.</p>
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/highestforces.png">
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/aluminum.png">
 
-<p>To check the 25 mm maximum vertical deflection requirement, I researched and applied the unit-load (virtual work) method. Maximum vertical deflection occurs along the midspan of the bottom longitudinal chord (member CE) under symmetric loading, so I placed a 1 kN downward virtual load at Joint C to solve for the virtual member forces.</p>
+<p>I used Google search AI to teach me unit load method and learned that max vertical deflection happens along the midspan of the bottom longtitudinal member (assuming symmetric loads), meaning member CE. I placed a 1 kN downward virtual load at Joint C to solve for the virtual member forces.</p>
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/unitload1.png">
 
