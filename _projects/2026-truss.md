@@ -27,6 +27,8 @@ image: /assets/images/truss.png
 <p>Next, I solved for the pin and roller support reactions and used the Method of Joints to find the internal tension and compression forces in every member of the truss.</p>
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/methodofjoints1.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/internalforces.png">
+
 
 <p>From the member force analysis, the maximum internal load is 6.67 kN (in top chords BD and DF in compression, and bottom chord CE in tension). Applying the required 2.0 factor of safety, the members must withstand at least 13.33 kN. I chose Aluminum 6061-T6 because I am familiar with its properties and its high strength-to-weight ratio, and I used its yield strength to calculate the minimum cross-sectional area needed to prevent yielding.</p>
 
@@ -38,7 +40,7 @@ image: /assets/images/truss.png
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/unitload1.png">
 
-<p>I then compiled all member lengths, real forces, and virtual forces into a table to calculate the minimum cross-sectional area required to keep vertical deflection at or below 25 mm. I found that A<sub>min</sub> must be at least 65.33 mm<sup>2</sup> to satisfy the deflection limit—making deflection more restrictive than pure yield stress.</p>
+<p>I then compiled all member lengths, real forces, and virtual forces into a table to calculate the minimum cross-sectional area required to keep vertical deflection at or below 25 mm. I found that A<sub>min</sub> must be at least 65.33 mm<sup>2</sup></p>
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/unitload2.png">
 
@@ -51,6 +53,4 @@ image: /assets/images/truss.png
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/widths.png">
 
 <h2>Final Design &amp; Verification</h2>
-<p>An outer width of 60 mm with a wall thickness of 5 mm (cross-sectional area of 1,100 mm<sup>2</sup> per member) satisfies the yield stress, 25 mm vertical deflection, and Euler buckling requirements. Using the density of Aluminum 6061-T6 (2,710 kg/m<sup>3</sup>) across both longitudinal trusses, the total structural mass of the truss system comes out to 124.117 kg. When this self-weight is added back into the loading analysis, the bridge remains well within the 2.0 factor of safety and 25 mm deflection limit.</p>
-
-<p><i>AI Disclosure: Google Search AI and Gemini were used to learn the unit-load (virtual work) method for truss deflection, verify Euler buckling equations, and format the final portfolio write-up. All internal force calculations, spreadsheet tables, and cross-section sizing iterations were independently computed and verified.</i></p>
+<p>I found that a outer width of 60 mm with a thickness of 5 mm satisfies both the minimum inertia and the minimum area. I calculated the total area of the whole thing using those dimensions and got a mass of 124.117 kg.</p>
