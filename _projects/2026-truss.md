@@ -37,31 +37,31 @@ image: /assets/images/truss.png
 
 <p>I used Google AI to teach me unit load method and learned that max vertical deflection happens along the midspan of the bottom longtitudinal member (assuming symmetric loads), meaning member CE. I placed a 1 kN downward virtual load at Joint C to solve for the virtual member forces.</p>
 
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/unitload1.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/unitload1.png" style="max-width: 600px; width: 100%; height: auto;">
 
 <p>I then compiled all member lengths, real forces, and virtual forces into a table to calculate the minimum cross-sectional area required to keep vertical deflection at or below 25 mm. I found that A<sub>min</sub> actually has to be at least 65.33 mm<sup>2</sup></p>
 
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/unitload2.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/unitload2.png" style="max-width: 600px; width: 100%; height: auto;">
 
 <p>Now I had to consider buckling, meaning I had to calculate the minimum area moment of inertia, I, with a 2.0 factor of safety.</p>
 
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/inertia.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/inertia.png" style="max-width: 600px; width: 100%; height: auto;">
 
 <p>I decided to choose a hollow square tube b/c I know they have higher moment of inertia's for the same cross-sectional area/amount of material, and I tried a 6 mm wall thickness. With that, the minimum outer wall width needed was 48.3 mm, so I rounded up to 50 mm outer and 38 mm inner, and that satisfied the minimum I.</p>
 
 <p>I also had to make sure that it still satisfied the previous A<sub>min</sub>, which it does. I went and also found the weight of each bar using that area.</p>
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/newhollowarea.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/newhollowarea.png" style="max-width: 600px; width: 100%; height: auto;">
 
 <p>Now, we have to make sure that the truss can still support the original load plus the weight of the members. Each bar is supported by two joints, halving the extra weight each joint experiences. I found the new total load on each joint, and then used that to find the new internal member forces.</p>
 jointloads.png
 aluminumforce.png
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/jointloads.png">
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/aluminumforce.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/jointloads.png" style="max-width: 600px; width: 100%; height: auto;">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/aluminumforce.png" style="max-width: 600px; width: 100%; height: auto;">
 
 
 <p>And then I checked that factor of safeties are met with these new max forces, for yielding and buckling, and that it the requisite area to not deflect more than 25 millimeters. It does satisfy all 3 of those conditions.</p>
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/checkaluminum.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/checkaluminum.png" style="max-width: 600px; width: 100%; height: auto;">
 
 <h2>Final Design</h2>
 <p>Warren truss, 12 meters long, 3 meters tall,  made of aluminum 6061-t6, square hollow tube with 50 mm outer diameter and 6 mm wall thickness.</p>
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/finaltruss.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/finaltruss.png" style="max-width: 600px; width: 100%; height: auto;">
