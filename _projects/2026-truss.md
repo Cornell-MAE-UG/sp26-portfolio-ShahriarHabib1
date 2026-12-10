@@ -22,18 +22,18 @@ image: /assets/images/truss.png
 
 <p>First, I distributed the 30 kN pedestrian load symmetrically across the two trusses (15 kN per truss) and modeled one side of the truss, to find how much force acts on each bottom joint due to the distributed load.</p>
 
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/forceeachjoint.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/forceeachjoint.png" style="max-width: 600px; width: 100%; height: auto;">
 
 <p>Next, I solved for the pin and roller support reactions and used Method of Joints to find the internal tension and compression forces in every member of the truss.</p>
 
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/methodofjoints1.png">
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/internalforces.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/methodofjoints1.png" style="max-width: 600px; width: 100%; height: auto;">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/internalforces.png" style="max-width: 600px; width: 100%; height: auto;">
 
 <p>From the member force analysis, the maximum internal load is 6.67 kN . Applying the required 2.0 factor of safety, the members must withstand at least 13.33 kN. I had to pick a material now, and I just chose Aluminum 6061-T6 because I've worked with it before. I used its yield strength to calculate the minimum cross-sectional area needed to prevent yielding.</p>
 
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/highestforces.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/highestforces.png" style="max-width: 600px; width: 100%; height: auto;">
 
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/aluminum.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/aluminum.png" style="max-width: 600px; width: 100%; height: auto;">
 
 <p>I used Google AI to teach me unit load method and learned that max vertical deflection happens along the midspan of the bottom longtitudinal member (assuming symmetric loads), meaning member CE. I placed a 1 kN downward virtual load at Joint C to solve for the virtual member forces.</p>
 
@@ -60,7 +60,7 @@ aluminumforce.png
 
 
 <p>And then I checked that factor of safeties are met with these new max forces, for yielding and buckling, and that it the requisite area to not deflect more than 25 millimeters. It does satisfy all 3 of those conditions.</p>
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/checkaluminum">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/checkaluminum.png">
 
 <h2>Final Design</h2>
 <p>Warren truss, 12 meters long, 3 meters tall,  made of aluminum 6061-t6, square hollow tube with 50 mm outer diameter and 6 mm wall thickness.</p>
