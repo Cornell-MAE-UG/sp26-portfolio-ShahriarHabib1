@@ -10,47 +10,58 @@ image: /assets/images/truss.png
 
 <h2>Given</h2>
 <p><b>Bridge span:</b> 12 m<br>
-<b>Truss height:</b> 2.0–3.0 m (chosen: 3.0 m)<br>
+<b>Truss height:</b> 3.0 m<br>
 <b>Bridge width:</b> 2.0 m<br>
-<b>Maximum vertical load:</b> 30 kN (uniformly distributed across two symmetrical longitudinal trusses, 15 kN per truss)<br>
+<b>Maximum vertical load:</b> 30 kN (uniformly distributed across two symmetrical longitudinal trusses, so 15 kN per truss)<br>
 <b>Minimum factor of safety:</b> 2.0<br>
 <b>Maximum allowable vertical deflection:</b> 25 mm<br>
 <b>Support conditions:</b> Pin and roller</p>
 
 <h2>Plan</h2>
-<p>For this task, I decided to work backwards: start with the external loads, determine the internal force each member of the 3-bay Warren truss carries, and then use those loads to select a material and cross-section that satisfy the required factor of safety, deflection limit, and buckling resistance.</p>
+<p>For this task, I decided on this plan: design a truss, start with the external loads, determine the internal force each member of the truss will have, and then use those loads to select a material and cross-section that satisfy the required factor of safety, deflection limit, and buckling resistance. I designed a basic/random truss with the intention of changing it later if necessary, and after comparing it to other trusses I found online, I learned that it has a name: the Warren truss.</p>
 
-<p>First, I distributed the 30 kN pedestrian load symmetrically across the two trusses (15 kN per truss) and found how much force acts on each bottom joint due to the distributed load.</p>
+<p>First, I distributed the 30 kN pedestrian load symmetrically across the two trusses (15 kN per truss) and modeled one side of the truss, to find how much force acts on each bottom joint due to the distributed load.</p>
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/forceeachjoint.png">
 
-<p>Next, I solved for the pin and roller support reactions and used the Method of Joints to find the internal tension and compression forces in every member of the truss.</p>
+<p>Next, I solved for the pin and roller support reactions and used Method of Joints to find the internal tension and compression forces in every member of the truss.</p>
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/methodofjoints1.png">
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/internalforces.png">
 
-
-<p>From the member force analysis, the maximum internal load is 6.67 kN (in top chords BD and DF in compression, and bottom chord CE in tension). Applying the required 2.0 factor of safety, the members must withstand at least 13.33 kN. I chose Aluminum 6061-T6 because I am familiar with it, and I used its yield strength to calculate the minimum cross-sectional area needed to prevent yielding.</p>
+<p>From the member force analysis, the maximum internal load is 6.67 kN . Applying the required 2.0 factor of safety, the members must withstand at least 13.33 kN. I had to pick a material now, and I just chose Aluminum 6061-T6 because I've worked with it before. I used its yield strength to calculate the minimum cross-sectional area needed to prevent yielding.</p>
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/highestforces.png">
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/aluminum.png">
 
-<p>I used Google search AI to teach me unit load method and learned that max vertical deflection happens along the midspan of the bottom longtitudinal member (assuming symmetric loads), meaning member CE. I placed a 1 kN downward virtual load at Joint C to solve for the virtual member forces.</p>
+<p>I used Google AI to teach me unit load method and learned that max vertical deflection happens along the midspan of the bottom longtitudinal member (assuming symmetric loads), meaning member CE. I placed a 1 kN downward virtual load at Joint C to solve for the virtual member forces.</p>
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/unitload1.png">
 
-<p>I then compiled all member lengths, real forces, and virtual forces into a table to calculate the minimum cross-sectional area required to keep vertical deflection at or below 25 mm. I found that A<sub>min</sub> must be at least 65.33 mm<sup>2</sup></p>
+<p>I then compiled all member lengths, real forces, and virtual forces into a table to calculate the minimum cross-sectional area required to keep vertical deflection at or below 25 mm. I found that A<sub>min</sub> actually has to be at least 65.33 mm<sup>2</sup></p>
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/unitload2.png">
 
-<p>Because the top chords and end diagonals are in compression over 3.6 m to 4.0 m spans, I also calculated the minimum area moment of inertia (I) required to prevent Euler buckling with a 2.0 factor of safety.</p>
+<p>Now I had to consider buckling, meaning I had to calculate the minimum area moment of inertia, I, with a 2.0 factor of safety.</p>
 
 <img src="/sp26-portfolio-ShahriarHabib1/assets/images/inertia.png">
 
-<p>To achieve high buckling resistance without excessive weight, I selected a hollow square tube cross-section and tested different outer widths with a 5 mm wall thickness until the geometry satisfied the minimum required moment of inertia.</p>
+<p>I decided to choose a hollow square tube b/c I know they have higher moment of inertia's for the same cross-sectional area/amount of material, and I tried a 6 mm wall thickness. With that, the minimum outer wall width needed was 48.3 mm, so I rounded up to 50 mm outer and 38 mm inner, and that satisfied the minimum I.</p>
 
-<img src="/sp26-portfolio-ShahriarHabib1/assets/images/widths.png">
+<p>I also had to make sure that it still satisfied the previous A<sub>min</sub>, which it does. I went and also found the weight of each bar using that area.</p>
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/newhollowarea.png">
 
-<h2>Final Design &amp; Verification</h2>
-<p>I found that a outer width of 60 mm with a thickness of 5 mm satisfies both the minimum inertia and the minimum area. I calculated the total area of the whole thing using those dimensions and got a mass of 124.117 kg.</p>
+<p>Now, we have to make sure that the truss can still support the original load plus the weight of the members. Each bar is supported by two joints, halving the extra weight each joint experiences. I found the new total load on each joint, and then used that to find the new internal member forces.</p>
+jointloads.png
+aluminumforce.png
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/jointloads.png">
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/aluminumforce.png">
+
+
+<p>And then I checked that factor of safeties are met with these new max forces, for yielding and buckling, and that it the requisite area to not deflect more than 25 millimeters. It does satisfy all 3 of those conditions.</p>
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/checkaluminum">
+
+<h2>Final Design</h2>
+<p>Warren truss, 12 meters long, 3 meters tall,  made of aluminum 6061-t6, square hollow tube with 50 mm outer diameter and 6 mm wall thickness.</p>
+<img src="/sp26-portfolio-ShahriarHabib1/assets/images/finaltruss.png">
